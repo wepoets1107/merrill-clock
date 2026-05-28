@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>美林时钟 Merrill Clock</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09111f;
+      --panel: rgba(16, 27, 47, 0.86);
+      --panel-2: rgba(20, 38, 66, 0.76);
+      --text: #edf5ff;
+      --muted: #9fb0c8;
+      --line: rgba(180, 204, 238, 0.16);
+      --blue: #5cc8ff;
+      --green: #42d392;
+      --yellow: #ffd166;
+      --red: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top left, rgba(57, 138, 255, .26), transparent 34rem), radial-gradient(circle at bottom right, rgba(66, 211, 146, .18), transparent 32rem), var(--bg);
+      color: var(--text);
+    }
+    .page { width: min(1180px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 44px; }
+    .hero { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-bottom: 22px; }
+    .eyebrow { color: var(--blue); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; margin: 0 0 6px; }
+    h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); line-height: 1; }
+    h2, h3 { margin: 0; }
+    .sub { max-width: 720px; color: var(--muted); line-height: 1.7; margin: 14px 0 0; }
+    .switcher { display: inline-flex; gap: 8px; padding: 7px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.05); }
+    .switcher button { border: 0; color: var(--muted); background: transparent; padding: 10px 16px; border-radius: 999px; font-size: 15px; cursor: pointer; }
+    .switcher button.active { color: #06101e; background: linear-gradient(135deg, var(--blue), var(--green)); font-weight: 700; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 20px; box-shadow: 0 18px 60px rgba(0,0,0,.28); backdrop-filter: blur(14px); }
+    .summary-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-bottom: 16px; }
+    .big-status { min-height: 166px; }
+    .quadrant { font-size: clamp(42px, 7vw, 82px); font-weight: 800; margin: 4px 0 14px; }
+    .score-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .score-row span { padding: 9px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+    .score-row b { color: var(--text); }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .note-card p { color: var(--muted); line-height: 1.7; margin-bottom: 0; }
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, .75fr); gap: 16px; margin-bottom: 16px; }
+    .chart-card { min-height: auto; }
+    .chart-box { position: relative; height: 400px; width: 100%; }
+    .section-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 16px; }
+    .asset-list { display: grid; gap: 10px; }
+    .asset { display: grid; grid-template-columns: 68px 88px 1fr; gap: 10px; align-items: center; padding: 12px; border-radius: 16px; background: rgba(255,255,255,.045); border: 1px solid var(--line); }
+    .asset .stance { text-align: center; padding: 6px 8px; border-radius: 999px; background: rgba(92, 200, 255, .12); color: var(--blue); font-weight: 700; font-size: 13px; }
+    .asset .name { font-weight: 800; }
+    .asset .reason { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { color: var(--muted); font-size: 13px; font-weight: 600; }
+    td { color: #eaf2ff; }
+    .badge { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; font-size: 12px; background: rgba(255,255,255,.07); }
+    .up { color: var(--green); }
+    .down { color: var(--red); }
+    .flat { color: var(--yellow); }
+    .errors-wrap { margin-top: 16px; color: var(--muted); }
+    pre { white-space: pre-wrap; color: var(--muted); font-size: 12px; }
+    @media (max-width: 860px) {
+      .hero, .section-head { flex-direction: column; }
+      .summary-grid, .main-grid { grid-template-columns: 1fr; }
+      .switcher { width: 100%; }
+      .switcher button { flex: 1; }
+      .chart-card { padding: 16px; }
+      .chart-box { height: min(62vw, 320px); }
+      .asset { grid-template-columns: 64px 82px 1fr; }
+    }
+    @media (max-width: 430px) {
+      .page { width: min(100% - 20px, 1180px); padding-top: 18px; }
+      .card { border-radius: 18px; }
+      .chart-box { height: 260px; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Merrill Lynch Investment Clock</p>
+        <h1>美林时钟</h1>
+        <p class="sub">按"增长动能 × 通胀动能"判断宏观周期，每周自动更新。BTC 作为高弹性流动性资产单独提示。</p>
+      </div>
+      <div class="switcher" role="tablist" aria-label="国家切换">
+        <button class="active" data-country="us">🇺🇸 美国</button>
+        <button data-country="cn">🇨🇳 中国</button>
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <article class="card big-status">
+        <div class="muted" id="countryName">--</div>
+        <div class="quadrant" id="quadrant">--</div>
+        <div class="score-row">
+          <span>增长 <b id="growthScore">--</b></span>
+          <span>通胀 <b id="inflationScore">--</b></span>
+          <span>置信度 <b id="confidence">--</b></span>
+        </div>
+        <p class="muted small">更新时间：<span id="updatedAt">--</span></p>
+      </article>
+      <article class="card note-card">
+        <h3>判定标准</h3>
+        <p>增长分数看就业、工业、消费、领先指标等趋势；通胀分数看 CPI、PCE、PPI 等趋势。分数 >0 表示上行，<0 表示下行。数据来自 FRED 公共序列，每周更新。</p>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <article class="card chart-card">
+        <div class="section-head">
+          <h2>周期位置</h2>
+          <span class="muted">横轴：增长动能｜纵轴：通胀动能</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="clockChart"></canvas>
+        </div>
+      </article>
+
+      <article class="card asset-card">
+        <div class="section-head">
+          <h2>资产偏好</h2>
+          <span class="muted">当前象限</span>
+        </div>
+        <div id="assets" class="asset-list"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>指标明细</h2>
+        <span class="muted" id="modelText"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>指标</th>
+              <th>类别</th>
+              <th>最新</th>
+              <th>上期</th>
+              <th>趋势</th>
+              <th>贡献</th>
+              <th>日期</th>
+            </tr>
+          </thead>
+          <tbody id="indicatorRows"></tbody>
+        </table>
+      </div>
+      <details class="errors-wrap" id="errorsWrap" hidden>
+        <summary>数据源异常项</summary>
+        <pre id="errors"></pre>
+      </details>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

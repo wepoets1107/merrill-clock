@@ -1,0 +1,133 @@
+{
+  "country": "cn",
+  "countryName": "中国",
+  "updatedAt": "2026-05-25 10:00:17",
+  "model": "FRED公共数据；近3期趋势相对前3期，按标准差归一后加权",
+  "growthScore": 0.063,
+  "inflationScore": -0.563,
+  "quadrant": {
+    "key": "recovery",
+    "name": "复苏"
+  },
+  "confidence": "高",
+  "history": [
+    {
+      "date": "2026-05-25",
+      "growth": 0.063,
+      "inflation": -0.563,
+      "quadrant": "复苏"
+    }
+  ],
+  "indicators": [
+    {
+      "name": "OECD中国领先指标",
+      "bucket": "growth",
+      "latest": 101.3829,
+      "previous": 101.2677,
+      "unit": "",
+      "date": "2024-01-01",
+      "trend": "down",
+      "contribution": -0.175,
+      "weight": 1.0,
+      "source": "FRED:CHNLOLITONOSTSAM"
+    },
+    {
+      "name": "中国出口",
+      "bucket": "growth",
+      "latest": 323424800000.0,
+      "previous": 418147400000.0,
+      "unit": "美元",
+      "date": "2026-03-01",
+      "trend": "flat",
+      "contribution": -0.118,
+      "weight": 1.0,
+      "source": "FRED:XTEXVA01CNM667S"
+    },
+    {
+      "name": "中国进口",
+      "bucket": "growth",
+      "latest": 264466100000.0,
+      "previous": 248575700000.0,
+      "unit": "美元",
+      "date": "2026-03-01",
+      "trend": "up",
+      "contribution": 1.436,
+      "weight": 1.0,
+      "source": "FRED:XTIMVA01CNM667S"
+    },
+    {
+      "name": "中国GDP现价美元",
+      "bucket": "growth",
+      "latest": 18743803170827.2,
+      "previous": 18270356654533.2,
+      "unit": "美元",
+      "date": "2024-01-01",
+      "trend": "down",
+      "contribution": -1.847,
+      "weight": 0.5,
+      "source": "FRED:MKTGDPCNA646NWDB"
+    },
+    {
+      "name": "中国CPI同比",
+      "bucket": "inflation",
+      "latest": -0.1,
+      "previous": -0.1,
+      "unit": "%",
+      "date": "2025-04-01",
+      "trend": "down",
+      "contribution": -0.557,
+      "weight": 1.0,
+      "source": "FRED:CPALTT01CNM659N"
+    },
+    {
+      "name": "中国CPI指数",
+      "bucket": "inflation",
+      "latest": 115.0297,
+      "previous": 115.1156,
+      "unit": "指数",
+      "date": "2025-04-01",
+      "trend": "down",
+      "contribution": -0.568,
+      "weight": 1.0,
+      "source": "FRED:CHNCPIALLMINMEI"
+    }
+  ],
+  "assets": [
+    {
+      "asset": "股票",
+      "stance": "偏多",
+      "reason": "增长改善、通胀回落，风险偏好修复"
+    },
+    {
+      "asset": "债券",
+      "stance": "中性",
+      "reason": "降息预期有支撑，但风险资产吸引力更强"
+    },
+    {
+      "asset": "商品",
+      "stance": "中性",
+      "reason": "需求改善但通胀压力不强"
+    },
+    {
+      "asset": "黄金",
+      "stance": "中性",
+      "reason": "实际利率回落利好，风险偏好回升抵消"
+    },
+    {
+      "asset": "美元",
+      "stance": "偏空",
+      "reason": "宽松预期与风险偏好回升压制美元"
+    },
+    {
+      "asset": "现金",
+      "stance": "偏空",
+      "reason": "机会成本上升"
+    },
+    {
+      "asset": "BTC",
+      "stance": "友好",
+      "reason": "高弹性流动性资产，最受益于增长改善+利率压力下降"
+    }
+  ],
+  "errors": []
+}

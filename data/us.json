@@ -1,0 +1,169 @@
+{
+  "country": "us",
+  "countryName": "美国",
+  "updatedAt": "2026-05-25 10:00:11",
+  "model": "FRED公共数据；近3期趋势相对前3期，按标准差归一后加权",
+  "growthScore": 0.351,
+  "inflationScore": 0.176,
+  "quadrant": {
+    "key": "overheat",
+    "name": "过热"
+  },
+  "confidence": "高",
+  "history": [
+    {
+      "date": "2026-05-25",
+      "growth": 0.351,
+      "inflation": 0.176,
+      "quadrant": "过热"
+    }
+  ],
+  "indicators": [
+    {
+      "name": "失业率",
+      "bucket": "growth",
+      "latest": 4.3,
+      "previous": 4.3,
+      "unit": "%",
+      "date": "2026-04-01",
+      "trend": "down",
+      "contribution": -0.282,
+      "weight": 1.0,
+      "source": "FRED:UNRATE"
+    },
+    {
+      "name": "非农就业",
+      "bucket": "growth",
+      "latest": 158736.0,
+      "previous": 158621.0,
+      "unit": "千人",
+      "date": "2026-04-01",
+      "trend": "flat",
+      "contribution": -0.13,
+      "weight": 1.0,
+      "source": "FRED:PAYEMS"
+    },
+    {
+      "name": "工业生产指数",
+      "bucket": "growth",
+      "latest": 102.4963,
+      "previous": 101.806,
+      "unit": "",
+      "date": "2026-04-01",
+      "trend": "up",
+      "contribution": 0.46,
+      "weight": 1.0,
+      "source": "FRED:INDPRO"
+    },
+    {
+      "name": "零售销售",
+      "bucket": "growth",
+      "latest": 757085.0,
+      "previous": 753370.0,
+      "unit": "百万美元",
+      "date": "2026-04-01",
+      "trend": "up",
+      "contribution": 1.506,
+      "weight": 1.0,
+      "source": "FRED:RSAFS"
+    },
+    {
+      "name": "实际个人消费支出",
+      "bucket": "growth",
+      "latest": 16772.7,
+      "previous": 16733.1,
+      "unit": "十亿美元",
+      "date": "2026-03-01",
+      "trend": "up",
+      "contribution": 0.201,
+      "weight": 1.0,
+      "source": "FRED:PCEC96"
+    },
+    {
+      "name": "CPI",
+      "bucket": "inflation",
+      "latest": 332.407,
+      "previous": 330.293,
+      "unit": "指数",
+      "date": "2026-04-01",
+      "trend": "up",
+      "contribution": 0.707,
+      "weight": 1.0,
+      "source": "FRED:CPIAUCSL"
+    },
+    {
+      "name": "PCE物价指数",
+      "bucket": "inflation",
+      "latest": 130.344,
+      "previous": 129.484,
+      "unit": "指数",
+      "date": "2026-03-01",
+      "trend": "up",
+      "contribution": 0.56,
+      "weight": 1.0,
+      "source": "FRED:PCEPI"
+    },
+    {
+      "name": "PPI",
+      "bucket": "inflation",
+      "latest": 283.764,
+      "previous": 276.42,
+      "unit": "指数",
+      "date": "2026-04-01",
+      "trend": "up",
+      "contribution": 1.036,
+      "weight": 1.0,
+      "source": "FRED:PPIACO"
+    },
+    {
+      "name": "10Y通胀预期",
+      "bucket": "inflation",
+      "latest": 2.4,
+      "previous": 2.39,
+      "unit": "%",
+      "date": "2026-05-22",
+      "trend": "down",
+      "contribution": -1.6,
+      "weight": 1.0,
+      "source": "FRED:T10YIE"
+    }
+  ],
+  "assets": [
+    {
+      "asset": "股票",
+      "stance": "中性",
+      "reason": "盈利支撑仍在，但利率/政策收紧风险上升"
+    },
+    {
+      "asset": "债券",
+      "stance": "偏空",
+      "reason": "通胀上行推升利率"
+    },
+    {
+      "asset": "商品",
+      "stance": "偏多",
+      "reason": "需求强、价格弹性高"
+    },
+    {
+      "asset": "黄金",
+      "stance": "中性",
+      "reason": "抗通胀属性与高利率压力并存"
+    },
+    {
+      "asset": "美元",
+      "stance": "中性",
+      "reason": "紧缩预期支撑，风险偏好压制"
+    },
+    {
+      "asset": "现金",
+      "stance": "中性",
+      "reason": "后半段防守价值上升"
+    },
+    {
+      "asset": "BTC",
+      "stance": "中性偏多",
+      "reason": "前半段可随风险资产上涨，后半段易受高利率压制"
+    }
+  ],
+  "errors": []
+}
